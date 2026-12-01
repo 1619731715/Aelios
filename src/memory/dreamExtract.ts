@@ -11,7 +11,7 @@ import { speakerLabel } from "./speakers";
 import type { ExtractedMemory } from "./extract";
 
 // Same budget as the digest call: a smaller extract cap truncated the candidate list (and any reasoning tokens) of a full batch.
-const DEFAULT_DREAM_EXTRACT_MAX_TOKENS = 3000;
+const DEFAULT_DREAM_EXTRACT_MAX_TOKENS = 4000;
 const MAX_DREAM_EXTRACT_MAX_TOKENS = 8000;
 const DEFAULT_WORKERS_AI_DREAM_MODEL = "workers-ai/@cf/openai/gpt-oss-120b";
 
