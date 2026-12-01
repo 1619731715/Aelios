@@ -25,7 +25,7 @@ function normalizeNumber(value: unknown, fallback: number): number {
 function normalizeMemoryContent(value: unknown): string | null {
   if (typeof value !== "string") return null;
   const text = sanitizeMemoryContent(value);
-  if (!text || text.length > 1000) return null;
+  if (!text || text.length > 3000) return null;
   return text;
 }
 
@@ -87,19 +87,19 @@ function parseExtraction(text: string): MemoryExtractionResult {
 function buildExtractionPrompt(messages: MessageRecord[]): string {
   const transcript = messages
     .map((message) => {
-      const role = message.role === "assistant" ? "我(助手)" : "用户";
+      const role = message.role === "assistant" ? "我（助手）" : "用户";
       return `[${message.id}][${role}] ${message.content}`;
     })
     .join("\n\n");
 
   return [
     "你是长期记忆小秘书。请从以下对话中抽取值得长期保存的信息。",
-    "你站在“我=助手”的视角写记忆，写给未来的我自己看。",
+    "你站在“我＝助手”的视角写记忆，写给未来的我自己看。",
     "只输出 JSON，不要 markdown，不要解释。",
     "",
     "角色判定（非常重要）：",
     "- [用户] 是正在和我说话的人。",
-    "- [我(助手)] 是我自己说过的话。",
+    "- [我（助手）] 是我自己说过的话。",
     "- 不要把我说过的话误写成用户的偏好、身份、经历或承诺。",
     "- 只有用户明确说出、确认、长期表现出的信息，才能写成关于用户的记忆。",
     "- 如果是我对用户做出的承诺、互动方式或应遵守的边界，用第一人称写：例如“我需要……”“我答应……”“我以后要……”。",
