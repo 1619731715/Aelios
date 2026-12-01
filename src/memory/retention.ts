@@ -19,7 +19,7 @@ import { readPositiveInt } from "../utils/request";
 // ---------------------------------------------------------------------------
 
 function messagesRetentionDays(env: Env): number {
-  return readPositiveInt(env.MESSAGES_RETENTION_DAYS, 7, 365);
+  return readPositiveInt(env.MESSAGES_RETENTION_DAYS, 7, 36500);
 }
 const USAGE_LOGS_RETENTION_DAYS = 30;
 const MEMORY_EVENTS_RETENTION_DAYS = 30;
